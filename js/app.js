@@ -200,19 +200,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const projectType = document.getElementById("form-project-type").value;
       const message = document.getElementById("form-message").value;
 
-      // Mock submitting data
-      console.log("Teklif Talebi Alındı:", { name, email, phone, projectType, message });
+      // WhatsApp Message Formatting
+      const waMessage = `📱 *YENİ TEKLİF TALEBİ - BUNZEN KİMYA*\n\n` +
+                        `👤 *Yetkili / Firma:* ${name}\n` +
+                        `📞 *Telefon:* ${phone}\n` +
+                        `✉️ *E-Posta:* ${email}\n` +
+                        `🏗️ *Proje Türü:* ${projectType}\n` +
+                        `📝 *Detaylar:* ${message}`;
+      
+      const waUrl = `https://api.whatsapp.com/send?phone=905456268554&text=${encodeURIComponent(waMessage)}`;
 
-      // Show success anim
+      // Show success anim & trigger redirect
       contactForm.style.display = "none";
       formSuccessMessage.innerHTML = `
         <div class="success-box fade-in">
-          <i class="fas fa-check-circle success-icon"></i>
-          <h3>Talebiniz Başarıyla Alındı!</h3>
-          <p>Sayın <strong>${name}</strong>, teknik uzmanlarımız projenizi (<strong>${projectType}</strong>) inceleyerek en kısa sürede size özel teklif ve detaylı zemin analiz raporu ile <strong>${phone}</strong> numaralı telefondan ulaşacaktır.</p>
-          <button class="btn btn-secondary btn-sm" id="reset-form-btn">Yeni Bir Talep Gönder</button>
+          <i class="fas fa-check-circle success-icon" style="color: var(--accent-orange);"></i>
+          <h3>Talebiniz Hazırlandı!</h3>
+          <p>Sayın <strong>${name}</strong>, talebiniz WhatsApp üzerinden yetkilimiz <strong>Gül Öztürk</strong>'e iletilmek üzere yönlendiriliyor...</p>
+          <a href="${waUrl}" target="_blank" class="btn btn-primary btn-sm" style="margin-top: 15px;">
+            <i class="fab fa-whatsapp"></i> WhatsApp'tan Hemen Gönder
+          </a>
+          <button class="btn btn-secondary btn-sm" id="reset-form-btn" style="margin-top: 15px; margin-left: 10px;">Yeni Bir Talep Doldur</button>
         </div>
       `;
+
+      // Open WhatsApp link immediately in a new tab
+      window.open(waUrl, "_blank");
 
       document.getElementById("reset-form-btn").addEventListener("click", () => {
         contactForm.reset();

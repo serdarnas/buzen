@@ -294,18 +294,33 @@ document.addEventListener("DOMContentLoaded", () => {
       const area = document.getElementById("form-area").value;
       const message = document.getElementById("form-message").value;
 
-      console.log("Teklif İstemi:", { product: product.code, name, phone, email, area, message });
+      // WhatsApp Message Formatting
+      const waMessage = `🧪 *YENİ ÜRÜN TEKLİF TALEBİ - BUNZEN KİMYA*\n\n` +
+                        `📦 *Talep Edilen Ürün:* ${product.code} - ${product.name}\n` +
+                        `👤 *Yetkili / Firma:* ${name}\n` +
+                        `📞 *Telefon:* ${phone}\n` +
+                        `✉️ *E-Posta:* ${email}\n` +
+                        `📏 *Proje Alanı:* ${area} m²\n` +
+                        `📝 *Mesaj/Notlar:* ${message}`;
+      
+      const waUrl = `https://api.whatsapp.com/send?phone=905456268554&text=${encodeURIComponent(waMessage)}`;
 
       contactForm.style.display = "none";
       if (formSuccess) {
         formSuccess.innerHTML = `
           <div class="success-box fade-in" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 30px; border-radius: var(--radius-md);">
             <i class="fas fa-check-circle success-icon" style="color: var(--accent-orange); font-size: 3.5rem; margin-bottom: 20px; display: block; text-align: center;"></i>
-            <h3 style="text-align: center; color: var(--text-white); margin-bottom: 12px;">Talebiniz Alınmıştır</h3>
-            <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; text-align: center;">Sayın <strong>${name}</strong>, <strong>${product.code}</strong> ürünü için göndermiş olduğunuz <strong>${area} m²</strong> alanlık teklif talebi işleme alınmıştır. Uzmanlarımız <strong>${phone}</strong> nolu hattan tarafınıza geri dönüş sağlayacaktır.</p>
-            <button class="btn btn-secondary btn-sm" id="reset-detail-form" style="margin: 20px auto 0 auto; display: block;">Yeni Talep Gönder</button>
+            <h3 style="text-align: center; color: var(--text-white); margin-bottom: 12px;">Talebiniz Hazırlandı!</h3>
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; text-align: center;">Sayın <strong>${name}</strong>, <strong>${product.code}</strong> ürünü için <strong>${area} m²</strong> alanlık teklif talebiniz yetkilimiz <strong>Gül Öztürk</strong>'e WhatsApp üzerinden iletilmek üzere yönlendiriliyor...</p>
+            <a href="${waUrl}" target="_blank" class="btn btn-primary btn-sm" style="margin: 15px auto 0 auto; display: block; width: max-content;">
+              <i class="fab fa-whatsapp"></i> WhatsApp'tan Hemen Gönder
+            </a>
+            <button class="btn btn-secondary btn-sm" id="reset-detail-form" style="margin: 20px auto 0 auto; display: block;">Yeni Talep Doldur</button>
           </div>
         `;
+
+        // Open WhatsApp link immediately in a new tab
+        window.open(waUrl, "_blank");
 
         document.getElementById("reset-detail-form").addEventListener("click", () => {
           contactForm.reset();
