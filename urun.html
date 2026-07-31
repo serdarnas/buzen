@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Dynamic SEO Title & Description (Overwritten by JS, defaults here) -->
+  <title>Ürün Detayları | Bunzen Kimya</title>
+  <meta name="description" content="Bunzen Kimya endüstriyel epoksi ve poliüretan zemin kaplama, su yalıtım ve astar ürün detayları, teknik özellikleri ve sarfiyat hesaplamaları.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="detail-page">
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="header-scrolled"> <!-- Set header-scrolled by default on detail page for clarity -->
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="main-logo">
+        <img src="images/logo.png" alt="Bunzen Kimya Logo" class="logo-img">
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="index.html#urun-gruplari">Ürün Grupları</a></li>
+          <li><a href="index.html#sistem-secici">Zemin Seçici</a></li>
+          <li><a href="index.html#urunler">Ürünlerimiz</a></li>
+          <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+          <li><a href="index.html#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#teklif-al" class="btn btn-primary btn-sm">Teklif Alın <i class="fas fa-paper-plane"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DETAIL MAIN CONTENT SECTION -->
+  <main class="product-detail-wrapper section-padding" style="padding-top: 140px;">
+    <div class="container">
+      
+      <!-- Back Navigation -->
+      <div class="detail-nav-back">
+        <a href="index.html#urunler" class="btn-link"><i class="fas fa-arrow-left"></i> Kataloğa Geri Dön</a>
+      </div>
+
+      <div class="detail-grid">
+        
+        <!-- COLUMN 1: Product overview, image and share buttons -->
+        <div class="detail-col-sidebar">
+          <div class="detail-image-card fade-in">
+            <span class="detail-badge" id="p-badge">Yükleniyor...</span>
+            
+            <div class="detail-img-box">
+              <img id="p-img" src="images/logo.png" alt="Ürün Görseli">
+            </div>
+            
+            <div class="detail-share-box">
+              <h4>Ürünü Paylaş:</h4>
+              <div class="share-actions">
+                <button class="btn btn-outline btn-sm" id="share-copy">
+                  <i class="fas fa-copy"></i> Linki Kopyala
+                </button>
+                <button class="btn btn-secondary btn-sm" id="share-wa" style="background-color: #25D366; border: none;">
+                  <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Details, calculator, FAQs -->
+        <div class="detail-col-content">
+          <div class="detail-header fade-in">
+            <h1 class="detail-code" id="p-code">Yükleniyor...</h1>
+            <h2 class="detail-title" id="p-title">Yükleniyor...</h2>
+            <p class="detail-desc" id="p-desc">Yükleniyor...</p>
+          </div>
+
+          <!-- Technical Specs Summary -->
+          <div class="detail-technical-specs fade-in">
+            <h3><i class="fas fa-list-check"></i> Teknik Spesifikasyonlar</h3>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="label">Karışım Oranı (Ağırlıkça)</span>
+                <span class="value" id="spec-ratio">Yükleniyor...</span>
+              </div>
+              <div class="spec-item">
+                <span class="label">Ortalama Sarfiyat (Tüketim)</span>
+                <span class="value" id="spec-consumption">Yükleniyor...</span>
+              </div>
+              <div class="spec-item">
+                <span class="label">Kap Ömrü (Pot Life)</span>
+                <span class="value" id="spec-potlife">Yükleniyor...</span>
+              </div>
+              <div class="spec-item">
+                <span class="label">Kürlenme Süresi</span>
+                <span class="value" id="spec-curing">Yükleniyor...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Calculator (Zemin Sarfiyat Hesaplayıcı) -->
+          <div class="detail-calculator fade-in">
+            <h3><i class="fas fa-calculator"></i> Zemin Sarfiyat Hesaplayıcı</h3>
+            <p class="calc-intro">Uygulama alanınızın büyüklüğünü (m²) girerek, bu ürün için ihtiyaç duyacağınız yaklaşık malzeme miktarını ve A / B bileşenlerinin ağırlık oranlarını anında hesaplayın.</p>
+            
+            <div class="calc-row">
+              <div class="calc-input-wrapper">
+                <label for="calc-area">Uygulama Alanı (m²):</label>
+                <div class="input-with-unit">
+                  <input type="number" id="calc-area" min="1" placeholder="Örn: 250">
+                  <span class="unit">m²</span>
+                </div>
+              </div>
+              
+              <div id="calc-result" class="calc-result-container">
+                <div class="calc-placeholder">
+                  <p>Hesaplama yapmak için zemin alanını girin.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Features & Application Areas -->
+          <div class="detail-features-areas fade-in">
+            <div class="features-column">
+              <h3><i class="fas fa-star"></i> Ürün Özellikleri</h3>
+              <ul class="detail-list" id="features-list">
+                <!-- JS dynamically loads -->
+              </ul>
+            </div>
+            
+            <div class="areas-column">
+              <h3><i class="fas fa-map-marker-alt"></i> Kullanım Alanları</h3>
+              <ul class="detail-list" id="usage-list">
+                <!-- JS dynamically loads -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Custom FAQ Accordion -->
+          <div class="detail-faq fade-in">
+            <h3><i class="fas fa-circle-question"></i> Sıkça Sorulan Sorular & Uygulama Kılavuzu</h3>
+            <p class="faq-intro">Zemin hazırlığı, karışım yöntemi ve uygulama koşulları hakkında en çok merak edilen soruların yanıtları.</p>
+            
+            <div class="accordion" id="faq-accordion">
+              <!-- JS dynamically loads -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Quick Inquiry / Proposal Form (Teklif Alma Formu) -->
+      <div class="detail-inquiry-card fade-in" id="teklif-al">
+        <div class="inquiry-header">
+          <h3>Bu Ürün İçin Fiyat Teklifi / Keşif Talebi Gönder</h3>
+          <p>Aşağıdaki bilgileri doldurarak projenizin alan büyüklüğünü belirtin, mühendislerimiz zemin tipinize uygun fiyatlandırma ve teknik destek planını hazırlasın.</p>
+        </div>
+        
+        <div id="form-success"></div>
+
+        <form id="detail-contact-form" class="inquiry-form">
+          <div class="form-group">
+            <label for="form-product-name">Talep Edilen Ürün</label>
+            <input type="text" id="form-product-name" readonly style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); color: #cbd5e1; font-weight: 600;">
+          </div>
+          <div class="form-group">
+            <label for="form-name">Adınız Soyadınız / Firma *</label>
+            <input type="text" id="form-name" required placeholder="Örn: Mehmet Özcan / ABC Lojistik">
+          </div>
+          <div class="form-group">
+            <label for="form-phone">Telefon Numaranız *</label>
+            <input type="tel" id="form-phone" required placeholder="Örn: 0532 123 45 67">
+          </div>
+          <div class="form-group">
+            <label for="form-email">E-Posta Adresiniz *</label>
+            <input type="email" id="form-email" required placeholder="isim@firma.com">
+          </div>
+          <div class="form-group">
+            <label for="form-area">Proje Alanı (m²) *</label>
+            <input type="number" id="form-area" required placeholder="Örn: 300">
+          </div>
+          <div class="form-group form-group-full">
+            <label for="form-message">Mesajınız (Zemin durumu, rulo veya makine uygulaması vb.)</label>
+            <textarea id="form-message" placeholder="Uygulama yapılacak zemin hakkında detaylı bilgi verebilirsiniz."></textarea>
+          </div>
+          <div class="form-group form-group-full">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Fiyat Teklifi Al ve Şartnameleri İncele <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">🧪 BUNZEN <span>KİMYA</span></div>
+          <p>Bunzen Kimya, endüstriyel yapılarda ve yalıtım projelerinde yüksek dayanımlı epoksi ve poliüretan reçine sistemleri sunan bir Gebze OSB kuruluşudur.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hızlı Linkler</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="index.html#urun-gruplari">Ürün Grupları</a></li>
+            <li><a href="index.html#sistem-secici">Zemin Seçici</a></li>
+            <li><a href="index.html#urunler">Ürünler</a></li>
+            <li><a href="index.html#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ürün Grupları</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#urunler">Epoksi Astarlar</a></li>
+            <li><a href="index.html#urunler">Zemin Kaplamaları</a></li>
+            <li><a href="index.html#urunler">Su Yalıtımı & PU</a></li>
+            <li><a href="index.html#urunler">Spor Zemin Kaplamaları</a></li>
+            <li><a href="index.html#urunler">Sanayi Boyaları</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>İrtibat Bilgileri</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-phone-alt"></i> +90 533 672 97 45</li>
+            <li><i class="fas fa-envelope"></i> bunzen@bunzenkimya.com.tr</li>
+            <li><i class="fas fa-map-marker-alt"></i> Güzeller OSB, 41400 Gebze / Kocaeli</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bunzen Kimya Ltd. Şti. Tüm Hakları Saklıdır.</p>
+        <p>Developed with Premium Design & SEO Best Practices.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/urun.js"></script>
+</body>
+</html>
