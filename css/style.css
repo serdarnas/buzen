@@ -871,10 +871,23 @@ header:not(.header-scrolled) {
   position: relative;
 }
 
-.about-img-wrapper {
+/* YENİ EKLENDİ - Video Oynatıcı Çerçevesi */
+.about-video-wrapper {
+  width: 100%;
+  aspect-ratio: 16/9;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+  border: 2px solid var(--border-light);
+  background-color: var(--primary-dark);
+  position: relative;
+}
+
+.about-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .about-badge-card {
@@ -1602,7 +1615,7 @@ header:not(.header-scrolled) {
   box-shadow: 0 0 0 3px rgba(0, 141, 218, 0.25);
 }
 
-/* --- Details Modal (Deprecating / Retaining for safe legacy) --- */
+/* --- Details Modal (Legacy) --- */
 .modal {
   display: none;
   position: fixed;

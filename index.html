@@ -114,7 +114,7 @@
     </div>
   </section>
 
-  <!-- PRODUCT GROUPS VISUAL GRID (YENİ EKİLEN ZENGİN GRUP BÖLÜMÜ) -->
+  <!-- PRODUCT GROUPS VISUAL GRID -->
   <section class="groups-section section-padding" id="urun-gruplari">
     <div class="container">
       <div class="section-title-wrapper text-center">
@@ -318,19 +318,25 @@
     </div>
   </section>
 
-  <!-- ABOUT US & QUALITY section -->
+  <!-- ABOUT US & QUALITY SECTION WITH INTRO VIDEO -->
   <section class="about-section section-padding" id="hakkimizda">
     <div class="container">
       <div class="about-grid">
+        
+        <!-- Video Player replaces the static image -->
         <div class="about-img-box">
-          <div class="about-img-wrapper">
-            <img src="images/lab.jpg" alt="Bunzen Kimya Laboratuvar ve Arge" loading="lazy">
+          <div class="about-video-wrapper">
+            <video class="about-video" autoplay loop muted playsinline controls poster="images/lab.jpg">
+              <source src="images/intro.mp4" type="video/mp4">
+              Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
           </div>
-          <div class="about-badge-card">
-            <div class="num">2017</div>
-            <div class="text">Kuruluştan Beri Kalite & Güven</div>
+          <div class="about-badge-card" style="bottom: -16px; right: -16px; padding: 20px 24px; max-width: 180px;">
+            <div class="num" style="font-size: 2.2rem;">2017</div>
+            <div class="text" style="font-size: 0.75rem;">Kuruluştan Beri Kalite</div>
           </div>
         </div>
+
         <div class="about-content">
           <span class="section-subtitle">Biz Kimiz?</span>
           <h2>Gebze OSB'de Yüksek Standartlı Üretim Gücü</h2>
@@ -346,7 +352,7 @@
     </div>
   </section>
 
-  <!-- CONTACT & REQUEST ESTIMATE (Teklif İsteme & İletişim) -->
+  <!-- CONTACT & REQUEST ESTIMATE -->
   <section class="contact-section section-padding" id="iletisim">
     <div class="container">
       <div class="contact-grid">
@@ -477,7 +483,7 @@
     </div>
   </footer>
 
-  <!-- PRODUCT DETAIL MODAL -->
+  <!-- PRODUCT DETAIL MODAL (Safe Legacy) -->
   <div id="product-modal" class="modal">
     <div class="modal-content">
       <span class="modal-close" id="modal-close"><i class="fas fa-times"></i></span>
